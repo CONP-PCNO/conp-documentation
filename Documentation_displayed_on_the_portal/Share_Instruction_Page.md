@@ -194,7 +194,7 @@ Test that the dataset published on the new GitHub repository can be correctly do
 - Test that **all** dataset files download correctly from the URLs:
 
   ```
-  datalad get *
+  datalad get -r .
   ```
 
 ##### <a name="doi_obtention"></a> 6) Obtaining a Digital Object Identifier (DOI) for your dataset
