@@ -36,10 +36,14 @@ For open datasets, the dataset page's "In your browser" option downloads all the
 3. **Get the file contents you want** with `datalad get`:
 
    ```
-   datalad get .             # download everything
+   datalad get -r .          # download everything
    datalad get sub-01/       # download one subfolder
    datalad get path/to/file  # download a single file
    ```
+
+   At the end, the "action summary" says whether everything arrived: `get (ok: 94)` is complete, `get (error: 2, ok: 92)` is not. If some files fail, wait a few minutes and run the same command again: only the missing files are retried.
+
+   Some datasets include other datasets (CNeuroMod, for example). The `-r` option downloads their files too; without it, DataLad skips them without saying so. This can make a download much larger, so the dataset's page names the datasets it includes: leave out `-r` to skip them, or give the name of one to download only that one (`datalad get -r <name>`).
 
 ## <a name="restricted"></a> Registered & controlled-access datasets
 
